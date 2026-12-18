@@ -5,7 +5,9 @@
 package com.estuaire.Interface;
 
 import com.estuaire.estuaire_eat.Client;
-import com.estuaire.estuaire_eat.DAO;
+import com.estuaire.DAO.ClientDAO;
+import java.time.Instant;
+import java.util.Date;
 import javax.swing.JOptionPane;
 
 /**
@@ -13,7 +15,7 @@ import javax.swing.JOptionPane;
  * @author mangwa-boris
  */
 public class Inscription extends javax.swing.JFrame {
-
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Inscription.class.getName());
 
     /**
@@ -51,6 +53,8 @@ public class Inscription extends javax.swing.JFrame {
         jLabel1.setText("Bienvenue sur Estuaire Eat");
 
         jLabel2.setText("Nom:");
+
+        txtNom.addActionListener(this::txtNomActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -171,22 +175,31 @@ public class Inscription extends javax.swing.JFrame {
         }
 
         // Creer un client
-        Client cl1 = new Client("", nom, prenom, telephone);
+        final Instant tmp_idInstant = new Date().toInstant();
+        Client cl1 = new Client(nom.toLowerCase() + "_" + tmp_idInstant, nom, prenom, telephone);
 
         // Envoyer le client a la base de donnee
-        DAO dao = new DAO();
+        ClientDAO dao = new ClientDAO();
         boolean succes = dao.ajouterClient(cl1);
 
         // Informer l'utilisateur
         if (succes) {
-            JOptionPane.showMessageDialog(this, "Client enregistre avec succes");
+            JOptionPane.showMessageDialog(this, "<html><body>"
+                    + "<p>Client enregistre avec succes</p>"
+                    + "<p>Vous allez etre rediriger vers l'interface de connexion</p>"
+                    + "</body></html>", "Succes d'enregistrement", JOptionPane.INFORMATION_MESSAGE);
             txtNom.setText("");
             txtPrenom.setText("");
             txtTelephone.setText("");
+            new Connection().setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "Erreur lors de l'enregistrement", "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnInscriptionActionPerformed
+
+    private void txtNomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNomActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNomActionPerformed
 
     /**
      * @param args the command line arguments

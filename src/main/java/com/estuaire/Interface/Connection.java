@@ -4,18 +4,20 @@
  */
 package com.estuaire.Interface;
 
+import com.estuaire.DAO.ClientDAO;
+
 /**
  *
  * @author mangwa-boris
  */
-public class Connexion extends javax.swing.JFrame {
+public class Connection extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Connexion.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Connection.class.getName());
 
     /**
-     * Creates new form Connexion
+     * Creates new form Connection
      */
-    public Connexion() {
+    public Connection() {
         initComponents();
     }
 
@@ -42,6 +44,8 @@ public class Connexion extends javax.swing.JFrame {
 
         jLabel1.setText("Telephone: ");
 
+        txtTelephone.addActionListener(this::txtTelephoneActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -64,6 +68,7 @@ public class Connexion extends javax.swing.JFrame {
         );
 
         btnConnexion.setText("Connexion");
+        btnConnexion.addActionListener(this::btnConnexionActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -95,6 +100,19 @@ public class Connexion extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void txtTelephoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTelephoneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTelephoneActionPerformed
+
+    private void btnConnexionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConnexionActionPerformed
+        // TODO add your handling code here:
+        String tel_client = txtTelephone.getText();
+        
+        ClientDAO clDAO = new ClientDAO();
+        
+        clDAO.getClient(tel_client);
+    }//GEN-LAST:event_btnConnexionActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -117,7 +135,7 @@ public class Connexion extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Connexion().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Connection().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
